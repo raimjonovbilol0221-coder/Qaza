@@ -1,1 +1,0 @@
-self.addEventListener('notificationclick',function(e){e.notification.close();e.waitUntil(clients.matchAll({type:'window'}).then(function(c){if(c.length)return c[0].focus();return clients.openWindow('./')}))});
