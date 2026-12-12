@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0f6b4f">
+<meta name="theme-color" content="#1f3a5f">
 <meta name="mobile-web-app-capable" content="yes">
 <title>Намаз и каза</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -11,10 +11,10 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
---bg:#f4f6f3;--card:#fff;--text:#16211c;--muted:#66756d;--accent:#0f6b4f;--accent-t:#fff;--ok:#1f9d6b;--bad:#c0392b;--line:#dde4df}
+--bg:#f6f1e7;--card:#fffcf5;--text:#1b2a41;--muted:#7a8394;--accent:#1f3a5f;--accent-t:#fff;--ok:#2e8b6b;--bad:#c4573f;--line:#e7dfcf}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101613;--card:#18211c;--text:#e8efea;--muted:#92a39a;--accent:#2fae84;--accent-t:#06150e;--ok:#3ccf95;--bad:#ef6a5b;--line:#2a3830;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#101613;--card:#18211c;--text:#e8efea;--muted:#92a39a;--accent:#2fae84;--accent-t:#06150e;--ok:#3ccf95;--bad:#ef6a5b;--line:#2a3830;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1524;--card:#14223a;--text:#eaeef5;--muted:#8a97ad;--accent:#e0b866;--accent-t:#1a1405;--ok:#47c79a;--bad:#f0806a;--line:#233553;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0c1524;--card:#14223a;--text:#eaeef5;--muted:#8a97ad;--accent:#e0b866;--accent-t:#1a1405;--ok:#47c79a;--bad:#f0806a;--line:#233553;color-scheme:dark}
 *{box-sizing:border-box}
 html,body{margin:0}
 body{background:var(--bg);color:var(--text);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:84px}
@@ -54,6 +54,20 @@ nav button.on{color:var(--accent);font-weight:700}
 .note{font-size:13px;color:var(--muted)}
 .bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--accent)}
 a{color:var(--accent)}
+h1,.big,.cnt{font-family:Georgia,"Times New Roman",serif}
+body{padding-bottom:108px}
+.card{border-radius:22px;box-shadow:0 6px 18px rgba(20,30,50,.06)}
+nav{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));border:1px solid var(--line);border-radius:24px;padding:4px;box-shadow:0 8px 24px rgba(20,30,50,.18)}
+nav button.on{color:var(--accent-t);background:var(--accent);border-radius:20px}
+.chk{width:48px;height:48px;border-width:2.5px}
+.btn{border-radius:14px}
+.hero{background:var(--accent);color:var(--accent-t);border:0}
+.hero .pt{color:inherit;opacity:.8}
+.rd{border:0;cursor:pointer;border-radius:16px;font-weight:700;font-size:26px;padding:0}
+.plus{width:46px;height:46px;background:var(--line);color:var(--text)}
+.minus{width:66px;height:58px;background:var(--accent);color:var(--accent-t);font-size:34px}
+.cnt{min-width:54px;text-align:center;font-size:24px;font-weight:700}
+.eye{background:none;border:1px solid var(--line);border-radius:14px;width:44px;height:44px;font-size:20px;cursor:pointer;color:var(--text)}
 </style>
 </head>
 <body>
@@ -66,14 +80,16 @@ var DEF={times:{fajr:'05:26',sunrise:'07:02',zuhr:'11:53',asr:'14:46',maghrib:'1
 var S=load(),tab='today',armed=false;
 function load(){var s=null;window.FRESH=true;try{var q=localStorage.getItem('qaza_v1');if(q){s=JSON.parse(q);window.FRESH=false}}catch(e){}
  s=s||JSON.parse(JSON.stringify(DEF));if(!s.start)s.start=key(new Date());s.qaza.witr=s.qaza.witr||0;return s}
-function calc(k){var d=parse(k),Y=d.getFullYear(),n=Math.round((Date.UTC(Y,d.getMonth(),d.getDate())-Date.UTC(Y,0,0))/864e5),R=Math.PI/180,g=2*Math.PI/365*(n-1),
+function raw(k){var d=parse(k),Y=d.getFullYear(),n=Math.round((Date.UTC(Y,d.getMonth(),d.getDate())-Date.UTC(Y,0,0))/864e5),R=Math.PI/180,g=2*Math.PI/365*(n-1),
  eq=229.18*(0.000075+0.001868*Math.cos(g)-0.032077*Math.sin(g)-0.014615*Math.cos(2*g)-0.040849*Math.sin(2*g)),
  de=0.006918-0.399912*Math.cos(g)+0.070257*Math.sin(g)-0.006758*Math.cos(2*g)+0.000907*Math.sin(2*g)-0.002697*Math.cos(3*g)+0.00148*Math.sin(3*g),
  la=43.217*R,noon=712.6-eq,sl=Math.sin(la)*Math.sin(de),cl=Math.cos(la)*Math.cos(de);
  function H(a){return Math.acos(Math.max(-1,Math.min(1,(Math.sin(a*R)-sl)/cl)))/R*4}
- var as=Math.atan(1/(2+Math.tan(Math.abs(la-de))))/R,A=S.adj||{};
- var m={fajr:noon-H(-18),sunrise:noon-H(-1.75),zuhr:noon+10,asr:noon+H(as)+10,maghrib:noon+H(-1.75),isha:noon+H(-18.7)},o={};
- for(var p in m){var v=Math.round(m[p]+(+A[p]||0));o[p]=String(Math.floor(v/60)).padStart(2,'0')+':'+String(v%60).padStart(2,'0')}return o}
+ var as=Math.atan(1/(2+Math.tan(Math.abs(la-de))))/R;
+ var m={fajr:noon-H(-18),sunrise:noon-H(-1.75),zuhr:noon+10,asr:noon+H(as)+10,maghrib:noon+H(-1.75),isha:noon+H(-18.7)};m.n=n;return m}
+var RC={"fajr":[5,10,4,5,6,4,1,-4,-2,-3,-6,-4,-5,-12,-13,-11,-14,-5,-3,-10,-5,-10,-5,-1,1,1,-3,-2,3,-1,6,0,0,4,9,7,16,9,19,18,19,15,18,10,13,17,14,13,16,12,11,13,18,14,12,22,12,13,13,15,16,7,9,12,5,1,0,1,7,8,4,7,7,5],"sunrise":[5,5,4,-6,-8,-11,-15,-13,-23,-17,-26,-30,-30,-27,-31,-32,-33,-33,-23,-24,-27,-22,-19,-21,-17,-7,-14,-8,-8,-6,-3,2,7,4,11,9,9,11,6,5,10,1,-2,4,-1,-7,-2,-8,-3,-7,-2,-6,0,-4,1,-6,-3,-2,-3,-5,1,-4,1,-4,1,-2,-1,3,2,-2,2,3,4,5],"zuhr":[5,3,13,4,8,5,4,7,2,1,-6,-1,-3,-3,-11,-7,-1,-6,0,-4,1,4,-4,6,4,0,3,3,1,7,1,3,4,4,3,2,1,2,3,6,1,-1,-2,1,-4,-7,-6,-4,1,-3,-5,3,2,0,-2,5,0,4,4,2,6,-2,-4,0,2,0,-5,-3,-2,-3,4,1,8,5],"asr":[13,9,18,22,22,18,23,17,11,17,15,15,7,3,12,3,8,4,13,13,5,8,13,8,13,10,7,15,15,6,9,4,12,4,9,8,3,2,-3,-2,-6,-3,-4,-9,-8,-11,-9,-12,-10,-13,-14,-11,-15,-8,-10,-12,-14,-7,-12,-10,-11,-7,-8,-16,-10,-11,-11,-11,-9,-7,4,6,9,13],"maghrib":[15,22,21,25,34,30,33,36,38,30,33,38,34,31,29,29,30,32,34,36,38,40,32,33,35,37,29,24,31,21,25,15,11,14,15,5,4,3,0,-3,3,-3,-2,-3,2,3,0,0,4,1,1,2,3,5,6,6,14,9,11,9,12,9,0,5,2,1,1,2,3,5,7,9,11,15],"isha":[16,17,22,24,21,26,28,19,18,17,15,23,20,17,13,17,11,12,11,8,12,12,9,3,-5,-7,-10,-23,-25,-44,-46,-60,-72,-78,-87,-96,-95,-95,-89,-88,-75,-72,-62,-66,-56,-52,-46,-39,-41,-33,-26,-20,-16,-14,-15,-11,-10,-4,-4,-9,-1,-10,-6,-10,-1,-1,1,-6,-1,6,4,5,9,16]};
+function calc(k){var m=raw(k),A=S.adj||{},o={},i=(m.n-1)/5,i0=Math.min(Math.floor(i),73),i1=Math.min(i0+1,73),f=i-i0;
+ ['fajr','sunrise','zuhr','asr','maghrib','isha'].forEach(function(p){var r=RC[p],c=(r[i0]*(1-f)+r[i1]*f)/10,v=Math.round(m[p]+c+(+A[p]||0));o[p]=String(Math.floor(v/60)).padStart(2,'0')+':'+String(v%60).padStart(2,'0')});return o}
 var GH=(function(){try{return JSON.parse(localStorage.getItem('qaza_gh'))||{}}catch(e){return{}}})();
 function ghSave(){try{localStorage.setItem('qaza_gh',JSON.stringify(GH))}catch(e){}}
 var FN='qaza-backup.json',cst=GH.token?'Синхронизация: проверка…':'Синхронизация выключена',ready=false,pt=null,remote=null,busy=false;
@@ -115,6 +131,21 @@ function week(){var r='<div class="hist"><table><tr><th></th>'+P.map(function(x)
  return r+'</table></div><div class="note">Зелёный — прочитан, красный — ушёл в каза</div>'}
 function span(){var a=document.getElementById('d1'),b=document.getElementById('d2');if(!a||!b||!a.value||!b.value)return 0;var n=Math.round((parse(b.value)-parse(a.value))/864e5)+1;return n>0?n:0}
 function updCnt(){var n=span(),e=document.getElementById('dcnt');if(e)e.textContent=n?'Дней: '+n+'. Будет добавлено по '+n+' на каждый намаз и на Витр.':'Укажите период'}
+function hh(d){return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
+function remMin(){return +S.rem||20}
+function notify(t,b,tag){try{if(!('Notification' in window)||Notification.permission!='granted')return;
+ if(navigator.serviceWorker&&navigator.serviceWorker.ready){navigator.serviceWorker.ready.then(function(r){r.showNotification(t,{body:b,tag:tag,icon:'icon-192.png',badge:'icon-192.png',requireInteraction:true})})}else{new Notification(t,{body:b,tag:tag,icon:'icon-192.png'})}}catch(e){}}
+function checkRem(){if(!S.notif)return;var now=new Date(),ks=[key(new Date(now.getTime()-864e5)),key(now)];S.nf=S.nf||{};
+ if(Object.keys(S.nf).length>80)S.nf={};
+ ks.forEach(function(k){if(k<S.start)return;P.forEach(function(x){var p=x[0];if(stat(k,p)||S.nf[k+p])return;var e=endOf(k,p),st=new Date(e.getTime()-remMin()*60000);
+  if(now>=st&&now<e){S.nf[k+p]=1;save();notify(x[1]+': отметьте намаз','Время заканчивается в '+hh(e)+'. Если не отметить, намаз уйдёт в каза.',k+p)}})})}
+function mkIcs(days){var pad=function(n){return String(n).padStart(2,'0')},f=function(d){return d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'T'+pad(d.getHours())+pad(d.getMinutes())+'00'},
+ ts=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z',now=new Date(),L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//qaza//RU','CALSCALE:GREGORIAN','X-WR-CALNAME:Намаз'];
+ for(var i=0;i<days;i++){var d=new Date();d.setDate(d.getDate()+i);var k=key(d),T=calc(k);
+  P.forEach(function(x){var p=x[0],e=endOf(k,p),ev=[[at(k,T[p]),x[1]+': время намаза','Наступило время намаза '+x[1]+'.'],[new Date(e.getTime()-remMin()*60000),x[1]+': отметьте в приложении','Время заканчивается в '+hh(e)+'. Отметьте намаз в приложении.']];
+   ev.forEach(function(v,j){if(v[0]<=now)return;L.push('BEGIN:VEVENT','UID:qaza-'+k+p+j+'@qaza','DTSTAMP:'+ts,'DTSTART:'+f(v[0]),'DTEND:'+f(new Date(v[0].getTime()+600000)),'SUMMARY:'+v[1],'DESCRIPTION:'+v[2],'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+v[1],'TRIGGER:PT0M','END:VALARM','END:VEVENT')})})}
+ L.push('END:VCALENDAR');return L.join('\r\n')}
+function dlIcs(){var n=document.getElementById('nres');try{var b=new Blob([mkIcs(30)],{type:'text/calendar'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='namaz-reminders.ics';document.body.appendChild(a);a.click();a.remove();if(n)n.textContent='Файл скачан. Откройте его и добавьте события в календарь. Через 30 дней скачайте новый.'}catch(e){if(n)n.textContent='Не удалось создать файл.'}}
 function total(){return PQ.reduce(function(a,x){return a+S.qaza[x[0]]},0)}
 function stat(k,p){var v=(S.log[k]||{})[p];return v||''}
 function render(){
@@ -129,37 +160,46 @@ function render(){
   h+='<div class="note">Отметьте намаз кружком. Если до конца времени намаза отметки нет, он автоматически добавится в каза. Последние 7 дней смотрите во вкладке «Статистика».</div>';
  }
  if(tab=='qaza'){
-  h+='<h1>Каза-намазы</h1><div class="sub">Нажмите «−», когда прочитали один каза</div><div class="card"><div class="pt">Всего осталось</div><div class="big">'+total()+'</div></div><div class="card">';
-  P.forEach(function(x){var p=x[0];
-   h+='<div class="pr row"><div class="sp pn">'+x[1]+'</div><button class="btn alt rd" data-q="'+p+'|-1">−</button><div style="min-width:48px;text-align:center;font-size:20px;font-weight:700">'+S.qaza[p]+'</div><button class="btn alt rd" data-q="'+p+'|1">+</button></div>'});
-  h+='<div class="pr row"><div class="sp pn">Витр (ваджиб)</div><button class="btn alt rd" data-q="witr|-1">−</button><div style="min-width:48px;text-align:center;font-size:20px;font-weight:700">'+S.qaza.witr+'</div><button class="btn alt rd" data-q="witr|1">+</button></div>';h+='</div><div class="card"><div class="pn">Посчитать пропущенное</div><div class="note">Выберите период, когда намазы не совершались (обе даты включительно). Период должен заканчиваться до начала учёта в приложении. Будет добавлено по каждому из 5 намазов и по Витр.</div><div class="g"><div><label>С даты</label><input id="d1" type="date"></div><div><label>По дату</label><input id="d2" type="date" max="'+key(new Date(parse(S.start).getTime()-864e5))+'" value="'+key(new Date(parse(S.start).getTime()-864e5))+'"></div></div><div class="note" id="dcnt" style="margin-top:8px"></div><p></p><button class="btn" data-calc="1">Рассчитать и добавить</button><div class="note" id="calcres" style="margin-top:8px"></div></div>';
+  var qd=(S.qd||{})[today]||{},qt=0,hid=S.hide,num=function(n){return hid?'•••':n};PQ.forEach(function(x){qt+=qd[x[0]]||0});
+  h+='<div class="row"><h1 class="sp">Каза-намазы</h1><button class="eye" data-hide="1" aria-label="Скрыть или показать">'+(hid?'🙈':'👁')+'</button></div><div class="sub">Нажмите «−», когда прочитали один каза</div><div class="card hero"><div class="pt">Всего осталось</div><div class="big">'+num(total())+'</div><div class="pt" style="margin-top:6px">Сегодня прочитано: <b>'+qt+'</b></div></div><div class="card">';
+  PQ.forEach(function(x){var p=x[0],td=qd[p]||0;
+   h+='<div class="pr row"><div class="sp"><div class="pn">'+x[1]+'</div><div class="pt">Сегодня прочитано: '+td+'</div></div><button class="rd plus" data-q="'+p+'|1" aria-label="плюс">+</button><div class="cnt">'+num(S.qaza[p])+'</div><button class="rd minus" data-q="'+p+'|-1" aria-label="минус">−</button></div>'});
+  h+='</div><div class="card"><div class="pn">Посчитать пропущенное</div><div class="note">Выберите период, когда намазы не совершались (обе даты включительно). Период должен заканчиваться до начала учёта в приложении. Будет добавлено по каждому из 5 намазов и по Витр.</div><div class="g"><div><label>С даты</label><input id="d1" type="date"></div><div><label>По дату</label><input id="d2" type="date" max="'+key(new Date(parse(S.start).getTime()-864e5))+'" value="'+key(new Date(parse(S.start).getTime()-864e5))+'"></div></div><div class="note" id="dcnt" style="margin-top:8px"></div><p></p><button class="btn" data-calc="1">Рассчитать и добавить</button><div class="note" id="calcres" style="margin-top:8px"></div></div>';
  }
  if(tab=='stats'){
-  var tot=total(),mx=Math.max.apply(null,[1].concat(PQ.map(function(x){return S.qaza[x[0]]}))),dn=0,ms=0,full=0;
+  var tot=S.hide?'•••':total(),mx=Math.max.apply(null,[1].concat(PQ.map(function(x){return S.qaza[x[0]]}))),dn=0,ms=0,full=0;
   Object.keys(S.log).forEach(function(k){var all=true;P.forEach(function(x){var v=S.log[k][x[0]];if(v=='done')dn++;else if(v=='missed')ms++;if(v!='done')all=false});if(all)full++});
   var all5=function(d){return P.every(function(x){return stat(key(d),x[0])=='done'})},sd=new Date(),streak=0;
   if(!all5(sd))sd.setDate(sd.getDate()-1);
   while(all5(sd)){streak++;sd.setDate(sd.getDate()-1)}
   var pc=dn+ms?Math.round(dn*100/(dn+ms)):0;
   h+='<h1>Статистика</h1><div class="sub">С '+parse(S.start).toLocaleDateString('ru-RU')+'</div><div class="card"><div class="pt">Всего каза-намазов</div><div class="big">'+tot+'</div></div><div class="card"><div class="pn">Каза по намазам</div>';
-  PQ.forEach(function(x){var n=S.qaza[x[0]];h+='<div style="margin-top:10px"><div class="row"><div class="sp">'+x[1]+'</div><b>'+n+'</b></div><div class="bar"><i style="width:'+Math.round(n*100/mx)+'%"></i></div></div>'});
+  PQ.forEach(function(x){var n=S.qaza[x[0]];h+='<div style="margin-top:10px"><div class="row"><div class="sp">'+x[1]+'</div><b>'+(S.hide?'•••':n)+'</b></div><div class="bar"><i style="width:'+(S.hide?0:Math.round(n*100/mx))+'%"></i></div></div>'});
   h+='</div><div class="card"><div class="pn">Последние 7 дней</div>'+week()+'</div><div class="card"><div class="pn">Ваши намазы</div><div class="g" style="margin-top:8px"><div><div class="pt">Прочитано вовремя</div><div class="big" style="font-size:30px">'+dn+'</div></div><div><div class="pt">Пропущено</div><div class="big" style="font-size:30px">'+ms+'</div></div><div><div class="pt">Вовремя, %</div><div class="big" style="font-size:30px">'+pc+'%</div></div><div><div class="pt">Дней подряд без пропусков</div><div class="big" style="font-size:30px">'+streak+'</div></div><div><div class="pt">Полных дней (5 из 5)</div><div class="big" style="font-size:30px">'+full+'</div></div></div></div>';
  }
  if(tab=='set'){
   h+='<h1>Настройки</h1><div class="sub">Время намазов (Алматы) рассчитывается автоматически</div><div class="card"><div class="g">';
   [['fajr','Фаджр'],['sunrise','Восход'],['zuhr','Зухр'],['asr','Аср'],['maghrib','Магриб'],['isha','Иша']].forEach(function(x){
    h+='<div><label>'+x[1]+' · '+calc(today)[x[0]]+' (поправка, мин)</label><input type="number" inputmode="numeric" data-adj="'+x[0]+'" value="'+((S.adj||{})[x[0]]||0)+'"></div>'});
-  h+='</div><p class="note">Время считается по формуле для Алматы и подогнано под namaztimes.kz, без интернета и для любой даты. Оно может расходиться на 1–3 минуты: если заметите разницу, впишите поправку в минутах (например −2 или 1). Сверяйтесь с <a href="https://namaztimes.kz/city/8408" target="_blank" rel="noopener">namaztimes.kz</a>. Намаз уходит в каза, когда его время закончилось (Фаджр — на восходе, остальные — с началом следующего).</p>'+
+  h+='</div><p class="note">Время рассчитано по годовой таблице namaztimes.kz для Алматы (2026) и работает без интернета для любой даты. Расхождение с сайтом обычно не больше 1 минуты. Если заметите разницу, впишите поправку в минутах (например −1 или 1). Сверяйтесь с <a href="https://namaztimes.kz/city/8408" target="_blank" rel="noopener">namaztimes.kz</a>. Намаз уходит в каза, когда его время закончилось (Фаджр — на восходе, остальные — с началом следующего).</p>'+
   '<label>Вести учёт с даты</label><input type="date" id="st" value="'+S.start+'"></div>'+
+  '<div class="card"><div class="pn">Напоминания</div><div class="note">Если намаз не отмечен, приложение напомнит перед концом его времени.</div><label>За сколько минут до конца времени напоминать</label><input id="rem" type="number" inputmode="numeric" value="'+remMin()+'"><div class="row" style="margin-top:8px"><button class="btn" data-n="'+(S.notif?'off':'on')+'">'+(S.notif?'Выключить уведомления':'Включить уведомления')+'</button></div><div class="note" style="margin-top:8px">Уведомления приходят, пока приложение открыто или работает в фоне. Если телефон закрыл приложение, они не придут. Для надёжности скачайте напоминания в календарь: они сработают в любом случае.</div><button class="btn alt" style="margin-top:8px" data-ics="1">Скачать напоминания в календарь (30 дней)</button><div class="note" id="nres" style="margin-top:8px"></div></div>'+
   '<div class="card"><div class="pn">Синхронизация (GitHub)</div><div class="note" id="cl">'+cst+'</div>'+(window.conflict?'<div class="row" style="margin-top:8px"><button class="btn" data-cloud="restore">Взять из облака</button><button class="btn alt" data-cloud="keep">Оставить мои</button></div>':'')+'<div style="margin-top:8px">'+(GH.token?'<button class="btn alt" data-gh="off">Отключить</button>':'<div class="note">Нужен бесплатный аккаунт GitHub. Создайте токен с правом gist: <a href="https://github.com/settings/tokens/new?scopes=gist&description=qaza" target="_blank" rel="noopener">github.com/settings/tokens</a>, вставьте его сюда. Токен хранится только на этом телефоне. На новом телефоне введите тот же токен, и данные подтянутся.</div><input id="tok" placeholder="ghp_…" style="margin-top:8px"><button class="btn" style="margin-top:8px" data-gh="on">Включить синхронизацию</button>')+'</div></div>'+'<div class="card"><div class="pn">Перенос на другой телефон</div><div class="note">Нажмите «Скопировать», сохраните текст (например, отправьте себе в Telegram), а на новом телефоне вставьте его сюда и нажмите «Восстановить». Данные на том телефоне будут заменены.</div><textarea id="bk" rows="4" style="margin-top:8px" placeholder="Здесь появится текст с данными или вставьте свой"></textarea><div class="row" style="margin-top:8px"><button class="btn" data-exp="1">Скопировать</button><button class="btn alt" data-imp="1">Восстановить</button></div><div class="note" id="bkres" style="margin-top:8px"></div></div>'+'<div class="card"><button class="btn '+(armed?'danger':'alt')+'" data-reset="1">'+(armed?'Нажмите ещё раз: удалить все данные':'Сбросить все данные')+'</button></div>';
  }
  document.getElementById('app').innerHTML=h;updCnt();
  document.getElementById('nav').innerHTML=[['today','🕌','Сегодня'],['qaza','📿','Каза'],['stats','📊','Статистика'],['set','⚙️','Настройки']].map(function(t){return'<button class="'+(tab==t[0]?'on':'')+'" data-go="'+t[0]+'"><b>'+t[1]+'</b>'+t[2]+'</button>'}).join('');
 }
-document.addEventListener('click',function(e){var t=e.target.closest('[data-t],[data-go],[data-q],[data-calc],[data-reset],[data-exp],[data-imp],[data-cloud],[data-gh]');if(!t)return;
+document.addEventListener('click',function(e){var t=e.target.closest('[data-t],[data-go],[data-q],[data-calc],[data-reset],[data-exp],[data-imp],[data-cloud],[data-gh],[data-hide],[data-n],[data-ics]');if(!t)return;
  if(t.dataset.t){var a=t.dataset.t.split('|');toggle(a[0],a[1]);return}
  if(t.dataset.go){tab=t.dataset.go;armed=false;render();window.scrollTo(0,0);return}
- if(t.dataset.q){var b=t.dataset.q.split('|');S.qaza[b[0]]=Math.max(0,S.qaza[b[0]]+ +b[1]);save();render();return}
+ if(t.dataset.ics){dlIcs();return}
+ if(t.dataset.n){if(t.dataset.n=='off'){S.notif=false;save();render();return}
+  if(!('Notification' in window)){document.getElementById('nres').textContent='Этот браузер не поддерживает уведомления.';return}
+  Notification.requestPermission().then(function(r){S.notif=r=='granted';save();render();document.getElementById('nres').textContent=S.notif?'Уведомления включены.':'Разрешение не выдано. Разрешите уведомления для сайта в настройках браузера.';if(S.notif)checkRem()});return}
+ if(t.dataset.hide){S.hide=!S.hide;save();render();return}
+ if(t.dataset.q){var b=t.dataset.q.split('|'),p=b[0],dl=+b[1],tk=key(new Date());S.qd=S.qd||{};S.qd[tk]=S.qd[tk]||{};
+  if(dl<0){if(S.qaza[p]>0){S.qaza[p]--;S.qd[tk][p]=(S.qd[tk][p]||0)+1}}else{S.qaza[p]++;if(S.qd[tk][p]>0)S.qd[tk][p]--}
+  save();render();return}
  if(t.dataset.gh){if(t.dataset.gh=='on'){var tk=(document.getElementById('tok').value||'').trim();if(!tk)return;GH={token:tk};ghSave();ready=false;cmsg('Синхронизация: проверка…');render();initCloud()}else{GH={};ghSave();ready=false;window.conflict=false;cmsg('Синхронизация выключена');render()}return}
  if(t.dataset.cloud){if(t.dataset.cloud=='restore')restore();else{S.rbase=remote.mod;ready=true;window.conflict=false;cmsg('Облако: будут сохранены данные с этого телефона.');save();render()}return}
  if(t.dataset.exp){var ta=document.getElementById('bk'),r=document.getElementById('bkres');ta.value=btoa(unescape(encodeURIComponent(JSON.stringify(S))));ta.focus();ta.select();var ok=false;try{ok=document.execCommand('copy')}catch(x){}try{navigator.clipboard.writeText(ta.value)}catch(x){}r.textContent=ok?'Скопировано. Сохраните этот текст в надёжном месте.':'Текст выше выделен: скопируйте его вручную и сохраните.';return}
@@ -173,11 +213,13 @@ document.addEventListener('click',function(e){var t=e.target.closest('[data-t],[
 document.addEventListener('change',function(e){var t=e.target;
  if(t.dataset.adj){S.adj=S.adj||{};S.adj[t.dataset.adj]=Math.round(+t.value||0);save();return}
  if(t.dataset.time){S.times[t.dataset.time]=t.value||S.times[t.dataset.time];S.tt=S.tt||{};S.tt[key(new Date())]=JSON.parse(JSON.stringify(S.times));save();return}
+ if(t.id=='rem'){S.rem=Math.max(5,Math.min(120,Math.round(+t.value)||20));save();return}
  if(t.id=='d1'||t.id=='d2'){updCnt();return}
  if(t.id=='st'&&t.value){S.start=t.value;save();process();render()}});
 process();render();
 initCloud();if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});window.addEventListener('online',function(){if(ready)push();else initCloud()});
-setInterval(function(){var b=total();process();if(total()!=b)render()},60000);
+checkRem();document.addEventListener('visibilitychange',function(){if(!document.hidden){process();checkRem();if(tab!='set')render()}});
+setInterval(function(){var b=total();process();checkRem();if(total()!=b)render()},60000);
 </script>
 </body>
 </html>
