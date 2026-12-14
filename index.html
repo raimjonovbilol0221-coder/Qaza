@@ -11,10 +11,10 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
---bg:#f6f1e7;--card:#fffcf5;--text:#1b2a41;--muted:#7a8394;--accent:#1f3a5f;--accent-t:#fff;--ok:#2e8b6b;--bad:#c4573f;--line:#e7dfcf}
+--bg:#eef2f6;--card:#ffffff;--text:#0f172a;--muted:#64748b;--accent:#059669;--accent-t:#ffffff;--ok:#10b981;--bad:#dc2626;--line:#dfe6ee}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1524;--card:#14223a;--text:#eaeef5;--muted:#8a97ad;--accent:#e0b866;--accent-t:#1a1405;--ok:#47c79a;--bad:#f0806a;--line:#233553;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0c1524;--card:#14223a;--text:#eaeef5;--muted:#8a97ad;--accent:#e0b866;--accent-t:#1a1405;--ok:#47c79a;--bad:#f0806a;--line:#233553;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--card:#111413;--text:#f3f4f6;--muted:#9ca3af;--accent:#34d399;--accent-t:#03251a;--ok:#34d399;--bad:#f87171;--line:#232826;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#000;--card:#111413;--text:#f3f4f6;--muted:#9ca3af;--accent:#34d399;--accent-t:#03251a;--ok:#34d399;--bad:#f87171;--line:#232826;color-scheme:dark}
 *{box-sizing:border-box}
 html,body{margin:0}
 body{background:var(--bg);color:var(--text);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:84px}
@@ -69,7 +69,7 @@ nav button.on{color:var(--accent-t);background:var(--accent);border-radius:20px}
 .cnt{min-width:54px;text-align:center;font-size:24px;font-weight:700}
 .eye{background:none;border:1px solid var(--line);border-radius:14px;width:44px;height:44px;font-size:20px;cursor:pointer;color:var(--text)}
 
-:root[data-theme="white"]{--bg:#f3f5f7;--card:#fff;--text:#0f172a;--muted:#64748b;--accent:#059669;--accent-t:#fff;--ok:#10b981;--bad:#dc2626;--line:#e5e9ee;--field:#f3f5f7;--sheet:#fff;--navbg:#fff;--hero:linear-gradient(135deg,#10b981,#047857);--bgimg:none;--bgtop:#f3f5f7;color-scheme:light}
+:root[data-theme="white"]{--bg:#eef2f6;--card:#ffffff;--text:#0f172a;--muted:#64748b;--accent:#059669;--accent-t:#ffffff;--ok:#10b981;--bad:#dc2626;--line:#dfe6ee;--field:#eef2f6;--sheet:#ffffff;--navbg:#ffffff;--hero:linear-gradient(135deg,#10b981,#047857);--bgimg:none;--bgtop:#eef2f6;color-scheme:light}
 :root[data-theme="black"]{--bg:#000;--card:#111413;--text:#f3f4f6;--muted:#9ca3af;--accent:#34d399;--accent-t:#03251a;--ok:#34d399;--bad:#f87171;--line:#232826;--field:#1a1f1d;--sheet:#161a18;--navbg:#111413;--hero:linear-gradient(135deg,#047857,#065f46);--bgimg:none;--bgtop:#000;color-scheme:dark}
 :root[data-theme="emerald"]{--bg:#053d2f;--card:rgba(255,255,255,.09);--text:#ecfdf5;--muted:#a7d3c3;--accent:#6ee7b7;--accent-t:#022c22;--ok:#6ee7b7;--bad:#fca5a5;--line:rgba(255,255,255,.16);--field:rgba(255,255,255,.1);--sheet:#0a4a38;--navbg:rgba(3,50,38,.92);--hero:linear-gradient(135deg,#10b981,#047857);--bgimg:linear-gradient(165deg,#0b7a5c 0%,#064e3b 45%,#022c22 100%);--bgtop:#0b7a5c;color-scheme:dark}
 body{background-image:var(--bgimg,none);background-attachment:fixed;background-size:cover;min-height:100vh}
@@ -161,12 +161,6 @@ function nowCard(){var now=new Date(),ks=[key(new Date(now.getTime()-864e5)),key
  return '<div class="card hero"><div class="pt">'+(cur?'Сейчас время':'Ближайший намаз')+'</div><div class="big" style="font-size:34px">'+(cur?cur.n:nx.n)+'</div><div class="pt" style="margin-top:4px">'+(cur?'осталось '+dur(cur.e-now)+' · до '+hh(cur.e):'в '+hh(nx.s)+' · через '+dur(nx.s-now))+'</div></div>'}
 function hh(d){return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
 function remMin(){return +S.rem||20}
-function notify(t,b,tag){try{if(!('Notification' in window)||Notification.permission!='granted')return;
- if(navigator.serviceWorker&&navigator.serviceWorker.ready){navigator.serviceWorker.ready.then(function(r){r.showNotification(t,{body:b,tag:tag,icon:'icon-192.png',badge:'icon-192.png',requireInteraction:true})})}else{new Notification(t,{body:b,tag:tag,icon:'icon-192.png'})}}catch(e){}}
-function checkRem(){if(!S.notif)return;var now=new Date(),ks=[key(new Date(now.getTime()-864e5)),key(now)];S.nf=S.nf||{};
- if(Object.keys(S.nf).length>80)S.nf={};
- ks.forEach(function(k){if(k<S.start)return;P.forEach(function(x){var p=x[0];if(stat(k,p)||S.nf[k+p])return;var e=endOf(k,p),st=new Date(e.getTime()-remMin()*60000);
-  if(now>=st&&now<e){S.nf[k+p]=1;save();notify(x[1]+': отметьте намаз','Время заканчивается в '+hh(e)+'. Если не отметить, намаз уйдёт в каза.',k+p)}})})}
 function mkIcs(days){var pad=function(n){return String(n).padStart(2,'0')},f=function(d){return d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'T'+pad(d.getHours())+pad(d.getMinutes())+'00'},
  ts=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z',now=new Date(),L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//qaza//RU','CALSCALE:GREGORIAN','X-WR-CALNAME:Намаз'];
  for(var i=0;i<days;i++){var d=new Date();d.setDate(d.getDate()+i);var k=key(d),T=calc(k);
@@ -211,8 +205,8 @@ function render(){applyTheme();
    h+='<div><label>'+x[1]+' · '+calc(today)[x[0]]+' (поправка, мин)</label><input type="number" inputmode="numeric" data-adj="'+x[0]+'" value="'+((S.adj||{})[x[0]]||0)+'"></div>'});
   h+='</div><p class="note">Время рассчитано по годовой таблице namaztimes.kz для Алматы (2026) и работает без интернета для любой даты. Расхождение с сайтом обычно не больше 1 минуты. Если заметите разницу, впишите поправку в минутах (например −1 или 1). Сверяйтесь с <a href="https://namaztimes.kz/city/8408" target="_blank" rel="noopener">namaztimes.kz</a>. Намаз уходит в каза, когда его время закончилось (Фаджр — на восходе, остальные — с началом следующего).</p>'+
   '<label>Вести учёт с даты</label><input type="date" id="st" value="'+S.start+'"></div>'+
-  '<div class="card"><div class="pn">Оформление</div><div class="g3" style="margin-top:10px">'+[['white','Белая','#ffffff','#10b981'],['black','Чёрная','#000000','#34d399'],['emerald','Изумрудная','linear-gradient(160deg,#10b981,#022c22)','#6ee7b7']].map(function(t){return'<button class="th'+(curTheme()==t[0]?' on':'')+'" data-th="'+t[0]+'"><i style="background:'+t[2]+';border-color:'+t[3]+'"></i>'+t[1]+'</button>'}).join('')+'</div></div>'+
-  '<div class="card"><div class="pn">Напоминания</div><div class="note">Если намаз не отмечен, приложение напомнит перед концом его времени.</div><label>За сколько минут до конца времени напоминать</label><input id="rem" type="number" inputmode="numeric" value="'+remMin()+'"><div class="row" style="margin-top:8px"><button class="btn" data-n="'+(S.notif?'off':'on')+'">'+(S.notif?'Выключить уведомления':'Включить уведомления')+'</button></div><div class="note" style="margin-top:8px">Уведомления приходят, пока приложение открыто или работает в фоне. Если телефон закрыл приложение, они не придут. Для надёжности скачайте напоминания в календарь: они сработают в любом случае.</div><button class="btn alt" style="margin-top:8px" data-ics="1">Скачать напоминания в календарь (30 дней)</button><div class="note" id="nres" style="margin-top:8px"></div></div>'+
+  '<div class="card"><div class="pn">Оформление <span class="note">· версия 14.12</span></div><div class="g3" style="margin-top:10px">'+[['white','Белая','#ffffff','#10b981'],['black','Чёрная','#000000','#34d399'],['emerald','Изумрудная','linear-gradient(160deg,#10b981,#022c22)','#6ee7b7']].map(function(t){return'<button class="th'+(curTheme()==t[0]?' on':'')+'" data-th="'+t[0]+'"><i style="background:'+t[2]+';border-color:'+t[3]+'"></i>'+t[1]+'</button>'}).join('')+'</div></div>'+
+  '<div class="card"><div class="pn">Напоминания в календаре</div><div class="note">Сайт не может присылать уведомления в фоне. Поэтому скачайте файл: события с сигналом добавятся в календарь телефона и будут напоминать, даже когда приложение закрыто.</div><label>За сколько минут до конца времени напоминать</label><input id="rem" type="number" inputmode="numeric" value="'+remMin()+'"><button class="btn" style="margin-top:10px" data-ics="1">Скачать напоминания (30 дней)</button><div class="note" id="nres" style="margin-top:8px"></div></div>'+
   '<div class="card"><div class="pn">Синхронизация (GitHub)</div><div class="note" id="cl">'+cst+'</div>'+(window.conflict?'<div class="row" style="margin-top:8px"><button class="btn" data-cloud="restore">Взять из облака</button><button class="btn alt" data-cloud="keep">Оставить мои</button></div>':'')+'<div style="margin-top:8px">'+(GH.token?'<button class="btn alt" data-gh="off">Отключить</button>':'<div class="note">Нужен бесплатный аккаунт GitHub. Создайте токен с правом gist: <a href="https://github.com/settings/tokens/new?scopes=gist&description=qaza" target="_blank" rel="noopener">github.com/settings/tokens</a>, вставьте его сюда. Токен хранится только на этом телефоне. На новом телефоне введите тот же токен, и данные подтянутся.</div><input id="tok" placeholder="ghp_…" style="margin-top:8px"><button class="btn" style="margin-top:8px" data-gh="on">Включить синхронизацию</button>')+'</div></div>'+'<div class="card"><div class="pn">Перенос на другой телефон</div><div class="note">Нажмите «Скопировать», сохраните текст (например, отправьте себе в Telegram), а на новом телефоне вставьте его сюда и нажмите «Восстановить». Данные на том телефоне будут заменены.</div><textarea id="bk" rows="4" style="margin-top:8px" placeholder="Здесь появится текст с данными или вставьте свой"></textarea><div class="row" style="margin-top:8px"><button class="btn" data-exp="1">Скопировать</button><button class="btn alt" data-imp="1">Восстановить</button></div><div class="note" id="bkres" style="margin-top:8px"></div></div>'+'<div class="card"><button class="btn '+(armed?'danger':'alt')+'" data-reset="1">'+(armed?'Нажмите ещё раз: удалить все данные':'Сбросить все данные')+'</button></div>';
  }
  if(pend){var pa=pend.split('|'),pn=PQ.filter(function(x){return x[0]==pa[1]})[0][1],pm=stat(pa[0],pa[1])=='missed';h+='<div class="sheet"><div class="box"><div class="pn">Отметить как прочитанный?</div><div class="note" style="margin:6px 0 12px">'+pn+' за '+parse(pa[0]).toLocaleDateString('ru-RU',{day:'numeric',month:'long'})+'.'+(pm?' Сейчас он записан в каза, каза уменьшится на 1.':'')+'</div><div class="row"><button class="btn alt sp" data-wc="no">Отмена</button><button class="btn sp" data-wc="yes">Да, прочитал</button></div></div></div>'}
@@ -227,9 +221,6 @@ document.addEventListener('click',function(e){var t=e.target.closest('[data-t],[
  if(t.dataset.wc){var pw=pend;pend=null;if(t.dataset.wc=='yes'&&pw){var wa=pw.split('|');if(stat(wa[0],wa[1])!='done'){toggle(wa[0],wa[1]);return}}render();return}
  if(t.dataset.th){S.theme=t.dataset.th;save();render();return}
  if(t.dataset.ics){dlIcs();return}
- if(t.dataset.n){if(t.dataset.n=='off'){S.notif=false;save();render();return}
-  if(!('Notification' in window)){document.getElementById('nres').textContent='Этот браузер не поддерживает уведомления.';return}
-  Notification.requestPermission().then(function(r){S.notif=r=='granted';save();render();document.getElementById('nres').textContent=S.notif?'Уведомления включены.':'Разрешение не выдано. Разрешите уведомления для сайта в настройках браузера.';if(S.notif)checkRem()});return}
  if(t.dataset.hide){S.hide=!S.hide;save();render();return}
  if(t.dataset.q){var b=t.dataset.q.split('|'),p=b[0],dl=+b[1],tk=key(new Date());S.qd=S.qd||{};S.qd[tk]=S.qd[tk]||{};
   if(dl<0){if(S.qaza[p]>0){S.qaza[p]--;S.qd[tk][p]=(S.qd[tk][p]||0)+1}}else{S.qaza[p]++;if(S.qd[tk][p]>0)S.qd[tk][p]--}
@@ -252,8 +243,8 @@ document.addEventListener('change',function(e){var t=e.target;
  if(t.id=='st'&&t.value){S.start=t.value;save();process();render()}});
 process();render();
 initCloud();if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});window.addEventListener('online',function(){if(ready)push();else initCloud()});
-checkRem();document.addEventListener('visibilitychange',function(){if(!document.hidden){process();checkRem();if(tab!='set')render()}});
-setInterval(function(){var b=total();process();checkRem();if(total()!=b||tab=='today')render()},60000);
+document.addEventListener('visibilitychange',function(){if(!document.hidden){process();if(tab!='set')render()}});
+setInterval(function(){var b=total();process();if(total()!=b||tab=='today')render()},60000);
 </script>
 </body>
 </html>
